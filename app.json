@@ -1,12 +1,12 @@
 {
   "expo": {
-    "name": "my-app",
+    "name": "MaRK IT",
     "slug": "my-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "myapp",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "light",
     "ios": {
       "icon": "./assets/expo.icon"
     },
@@ -28,9 +28,30 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
+          "backgroundColor": "#4c1213",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "MaRK IT uses the camera to photograph campus locations.",
+          "recordAudioAndroid": false,
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "MaRK IT adds your coordinates to each scan."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "MaRK IT lets you choose a photo of a campus location.",
+          "microphonePermission": false
         }
       ]
     ],
