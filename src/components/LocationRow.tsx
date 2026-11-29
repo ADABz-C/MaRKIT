@@ -4,6 +4,7 @@ import Animated, { FadeInDown } from "react-native-reanimated";
 import LocationPhoto from "@/components/LocationPhoto";
 import PressableScale from "@/components/PressableScale";
 import { Colors, Fonts, labelText } from "@/constants/theme";
+import { getCategoryLabel } from "@/helpers/categories";
 import { formatScanDay } from "@/helpers/format";
 import type { CampusLocation } from "@/services/locationServices";
 import { getPhotoUri } from "@/services/photoStorage";
@@ -23,7 +24,7 @@ export default function LocationRow({ location, onPress }: LocationRowProps) {
           style={styles.thumbnail}
         />
         <View style={styles.details}>
-          <Text style={styles.category}>{location.category.toUpperCase()}</Text>
+          <Text style={styles.category}>{getCategoryLabel(location.category)}</Text>
           <Text style={styles.name} numberOfLines={1}>{location.name}</Text>
           <Text style={styles.date}>SCANNED · {formatScanDay(location.createdAt)}</Text>
         </View>

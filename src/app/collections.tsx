@@ -118,6 +118,7 @@ export default function CollectionsScreen() {
     return CATEGORIES.map((item) => (
       <CollectionTile
         key={item.name}
+        category={item.name}
         title={item.title}
         description={item.description}
         progress={`${item.progressLabel}  ${twoDigits(countFor(item.name))} / ${twoDigits(item.total)}`}

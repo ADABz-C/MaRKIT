@@ -5,18 +5,26 @@ import Animated, { FadeInDown } from "react-native-reanimated";
 import PressableScale from "@/components/PressableScale";
 import { Colors, Fonts, labelText } from "@/constants/theme";
 
+// Keyed by the category value stored in Firestore.
+const artwork: Record<string, number> = {
+  Landmark: require("@/assets/figma/collection-artwork.svg"),
+  "Study Spot": require("@/assets/figma/study-spots.svg"),
+  "Student Service": require("@/assets/figma/student-services.svg"),
+};
+
 type CollectionTileProps = {
+  category: string;
   title: string;
   description: string;
   progress: string;
   onPress: () => void;
 };
 
-export default function CollectionTile({ title, description, progress, onPress }: CollectionTileProps) {
+export default function CollectionTile({ category, title, description, progress, onPress }: CollectionTileProps) {
   return (
     <Animated.View entering={FadeInDown.duration(220)}>
       <PressableScale style={styles.tile} onPress={onPress}>
-        <Image source={require("@/assets/figma/collection-artwork.svg")} style={styles.artwork} />
+        <Image source={artwork[category]} style={styles.artwork} />
         <View style={styles.details}>
           <Text style={styles.title}>{title}</Text>
           <Text style={styles.description}>{description}</Text>

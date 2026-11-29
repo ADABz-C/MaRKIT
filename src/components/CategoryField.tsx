@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { Colors, Fonts, labelText } from "@/constants/theme";
-import { CATEGORIES } from "@/helpers/categories";
+import { CATEGORIES, getCategoryLabel } from "@/helpers/categories";
 import { selectionHaptic } from "@/helpers/haptics";
 
 type CategoryFieldProps = {
@@ -30,14 +30,14 @@ export default function CategoryField({ value, onChange }: CategoryFieldProps) {
         accessibilityLabel="Choose category"
       >
         <Text style={[styles.value, value !== "" && styles.selected]}>
-          {value ? value.toUpperCase() : "LANDMARK / STUDY SPOT / SERVICE"}
+          {value ? getCategoryLabel(value) : CATEGORIES.map((category) => category.title).join(" / ")}
         </Text>
       </Pressable>
       {open && (
         <View style={styles.menu}>
           {CATEGORIES.map((category) => (
             <Pressable key={category.name} style={styles.option} onPress={() => choose(category.name)}>
-              <Text style={[styles.value, styles.selected]}>{category.name.toUpperCase()}</Text>
+              <Text style={[styles.value, styles.selected]}>{category.title}</Text>
               {value === category.name && <Text style={styles.check}>✓</Text>}
             </Pressable>
           ))}
