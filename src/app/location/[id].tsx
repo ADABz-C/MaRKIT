@@ -10,6 +10,7 @@ import PressableScale from "@/components/PressableScale";
 import ScreenFrame from "@/components/ScreenFrame";
 import StatePanel from "@/components/StatePanel";
 import { BRAND_NAME, Colors, Fonts, labelText } from "@/constants/theme";
+import { getCategoryLabel } from "@/helpers/categories";
 import { confirmAction } from "@/helpers/confirm";
 import { formatCoordinates, formatShortDate } from "@/helpers/format";
 import { warningHaptic } from "@/helpers/haptics";
@@ -64,7 +65,7 @@ export default function LocationFileScreen() {
           style={styles.artwork}
         />
         <View style={styles.categoryRow}>
-          <Text style={styles.category}>{location.category.toUpperCase()}</Text>
+          <Text style={styles.category}>{getCategoryLabel(location.category)}</Text>
           <Text style={styles.muted}>SCANNED · {formatShortDate(location.createdAt)}</Text>
         </View>
         {location.notes !== "" && <Text style={styles.description}>{location.notes}</Text>}

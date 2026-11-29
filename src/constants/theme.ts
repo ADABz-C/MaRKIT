@@ -1,7 +1,7 @@
 import { Platform, TextStyle } from "react-native";
 
-// Wordmark shown on screen in the Figma design. The installed app is named "MaRK IT" (app.json).
-export const BRAND_NAME = "CAMPUSFIND";
+// Wordmark shown on screen. The capitalization is intentional.
+export const BRAND_NAME = "MaRK IT";
 
 export const Colors = {
   header: "#4c1213",
