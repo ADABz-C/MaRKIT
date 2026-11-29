@@ -53,7 +53,8 @@
           "photosPermission": "MaRK IT lets you choose a photo of a campus location.",
           "microphonePermission": false
         }
-      ]
+      ],
+      "expo-image"
     ],
     "experiments": {
       "typedRoutes": true,
