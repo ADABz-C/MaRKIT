@@ -101,9 +101,16 @@ export default function AddLocationScreen() {
   }
 
   return (
-    <CompactScreen title="NEW LOCATION SCAN" subtitle="REVIEW BEFORE ADDING TO YOUR COLLECTION.">
+    <CompactScreen
+      title="NEW LOCATION SCAN"
+      subtitle="REVIEW BEFORE ADDING TO YOUR COLLECTION."
+    >
       <Text style={styles.label}>CAPTURED IMAGE</Text>
-      <LocationPhoto uri={photoUri} fallback={require("@/assets/figma/captured-preview.svg")} style={styles.preview} />
+      <LocationPhoto
+        uri={photoUri}
+        fallback={require("@/assets/figma/captured-preview.svg")}
+        style={styles.preview}
+      />
       <View style={styles.imageActions}>
         <Pressable onPress={() => router.dismissTo("/camera")} hitSlop={12}>
           <Text style={styles.link}>RETAKE</Text>
@@ -112,14 +119,26 @@ export default function AddLocationScreen() {
           <Text style={styles.link}>CHOOSE FROM GALLERY</Text>
         </Pressable>
       </View>
-      <ScanField label="LOCATION NAME" placeholder="e.g. Library Study Hall" value={name} onChangeText={setName} />
+      <ScanField
+        label="LOCATION NAME"
+        placeholder="e.g. Library Study Hall"
+        value={name}
+        onChangeText={setName}
+      />
       <CategoryField value={category} onChange={setCategory} />
-      <ScanField label="NOTES" placeholder="Add a quick note about this place" value={notes} onChangeText={setNotes} />
+      <ScanField
+        label="NOTES"
+        placeholder="Add a quick note about this place"
+        value={notes}
+        onChangeText={setNotes}
+      />
       {coords ? (
         <View style={styles.gps}>
           <View style={styles.gpsCopy}>
             <Text style={styles.gpsLabel}>LOCATION ATTACHED</Text>
-            <Text style={styles.gpsValue}>{formatCoordinates(coords.latitude, coords.longitude)}</Text>
+            <Text style={styles.gpsValue}>
+              {formatCoordinates(coords.latitude, coords.longitude)}
+            </Text>
           </View>
           <Text style={styles.check}>✓</Text>
         </View>
@@ -141,7 +160,11 @@ export default function AddLocationScreen() {
           onRetry={handleSave}
         />
       )}
-      <ActionButton title={saving ? "SAVING..." : "ADD TO COLLECTION"} onPress={handleSave} disabled={saving} />
+      <ActionButton
+        title={saving ? "SAVING..." : "ADD TO COLLECTION"}
+        onPress={handleSave}
+        disabled={saving}
+      />
     </CompactScreen>
   );
 }
