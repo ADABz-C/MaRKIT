@@ -11,3 +11,9 @@ Mobile app for scanning and collecting campus locations. Built with Expo (SDK 58
 5. `npx expo start`
 
 Photos are saved only on the device. Firestore stores the photo's file name, not the image.
+
+## AI Usage and Contributions
+
+The initial styling and code implementation of my design was done by Chidi Adabanya (repo owner)
+UI tweaks and new feature implementations were done with the use of Claude
+Pull request monitoring and issue resolution were managed by GitHub Copilot
